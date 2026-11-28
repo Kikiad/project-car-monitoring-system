@@ -449,7 +449,7 @@ void printCANValue(uint8_t i,uint32_t now) {
     case COOLANT: Serial.print((int)canRaw8[i]-40);Serial.print(F(" C"));break;
     case OIL: Serial.print((int)canRaw8[i]-40);Serial.print(F(" C"));break;
     case ODO: Serial.print(canOdoRaw/10);Serial.print('.');Serial.print(canOdoRaw%10);Serial.print(F(" km"));break;
-    case FUEL_LEVEL: Serial.print(canRaw8[i]*100.0f/255.0f,1);Serial.print(F(" %"));break;
+    case FUEL_LEVEL: Serial.print(round(canRaw8[i]*100/255));Serial.print(F(" %"));break;
   }
   Serial.print(F(" (age "));Serial.print(pidAge(i,now));Serial.print(F("ms)"));
 }
